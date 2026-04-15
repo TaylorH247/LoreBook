@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Aria",
+        "role": "Protagonist",
+        "background": "A skilled mage with a mysterious past, Aria seeks to uncover the truth about her family's legacy."
+    },
+    {
+        "name": "Thorn",
+        "role": "Rogue",
+        "background": "A cunning thief with a heart of gold, Thorn uses his skills to help those in need while evading the law."
+    },
+    {
+        "name": "Eldrin",
+        "role": "Mentor",
+        "background": "An ancient wizard who guides Aria on her journey, Eldrin possesses vast knowledge of the arcane."
+    },
+    {
+        "name": "Lirael",
+        "role": "Antagonist",
+        "background": "A power-hungry sorceress determined to seize control of the realm, Lirael will stop at nothing to achieve her goals."
+    },
+    {
+        "name": "Brom",
+        "role": "Warrior",
+        "background": "A brave knight sworn to protect the kingdom, Brom is known for his unwavering loyalty and strength in battle."
+    }
+]

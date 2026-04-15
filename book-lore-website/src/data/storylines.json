@@ -1,0 +1,19 @@
+{
+  "storylines": [
+    {
+      "title": "The Rise of the Shadow",
+      "summary": "A dark force emerges in the city, threatening to engulf it in chaos. The heroes must unite to confront this looming threat.",
+      "charactersInvolved": ["Hero A", "Hero B", "Villain C"]
+    },
+    {
+      "title": "The Lost Artifact",
+      "summary": "An ancient artifact is discovered, leading to a race against time to prevent it from falling into the wrong hands.",
+      "charactersInvolved": ["Explorer D", "Guardian E", "Rival F"]
+    },
+    {
+      "title": "Betrayal in the Ranks",
+      "summary": "Trust is shattered as a member of the hero's team betrays them, leading to unexpected consequences.",
+      "charactersInvolved": ["Hero A", "Betrayer G", "Mentor H"]
+    }
+  ]
+}
