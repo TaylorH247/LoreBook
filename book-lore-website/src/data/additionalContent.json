@@ -1,0 +1,20 @@
+{
+  "additionalLore": [
+    {
+      "title": "The Origins of the City",
+      "content": "The city was founded over a thousand years ago by a group of explorers seeking refuge from a great storm. They discovered a fertile valley and named it Eldoria."
+    },
+    {
+      "title": "The Great War",
+      "content": "A conflict that lasted for decades, the Great War saw the city besieged by rival factions. It ultimately led to the unification of the city under a single banner."
+    },
+    {
+      "title": "Legends of the Ancients",
+      "content": "Ancient texts speak of powerful beings that once roamed the land, leaving behind artifacts that are said to grant immense power to those who find them."
+    },
+    {
+      "title": "The Festival of Lights",
+      "content": "An annual celebration that marks the end of the harvest season, the Festival of Lights is a time for the community to come together and honor their ancestors."
+    }
+  ]
+}

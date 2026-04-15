@@ -1,0 +1,16 @@
+{
+  "name": "lorebook-root",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "concurrently -n FRONTEND,BACKEND -c cyan,magenta \"npm --prefix lorevault-frontend start\" \"npm --prefix lorevault-backend run dev\"",
+    "start:frontend": "npm --prefix lorevault-frontend start",
+    "start:backend": "npm --prefix lorevault-backend run dev",
+    "install:all": "npm --prefix lorevault-frontend install && npm --prefix lorevault-backend install",
+    "deploy": "npm --prefix lorevault-frontend run deploy"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "gh-pages": "^6.3.0"
+  }
+}

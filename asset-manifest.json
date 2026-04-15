@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/LoreBook/static/css/main.cc901fd2.css",
+    "main.js": "/LoreBook/static/js/main.88c3873a.js",
+    "static/js/453.54df6e74.chunk.js": "/LoreBook/static/js/453.54df6e74.chunk.js",
+    "index.html": "/LoreBook/index.html",
+    "main.cc901fd2.css.map": "/LoreBook/static/css/main.cc901fd2.css.map",
+    "main.88c3873a.js.map": "/LoreBook/static/js/main.88c3873a.js.map",
+    "453.54df6e74.chunk.js.map": "/LoreBook/static/js/453.54df6e74.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.cc901fd2.css",
+    "static/js/main.88c3873a.js"
+  ]
+}
