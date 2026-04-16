@@ -5,6 +5,7 @@ dotenv.config();
 export const config = {
   port: Number(process.env.PORT || 5050),
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+  copilotSecret: process.env.COPILOT_DIRECT_LINE_SECRET || '',
   sql: {
     server: process.env.SQL_SERVER,
     database: process.env.SQL_DATABASE,

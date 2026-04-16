@@ -1,8 +1,10 @@
+import React, { useState } from 'react';
 import './App.css';
 import { ProjectProvider, useProject } from './context/ProjectContext';
 import Sidebar from './components/Sidebar';
 import PaperEditor from './components/PaperEditor';
 import StoryBible from './components/StoryBible';
+import AiPanel from './components/AiPanel';
 
 /**
  * TopBar -- the fixed header at the top of the application.
@@ -14,7 +16,7 @@ import StoryBible from './components/StoryBible';
  *
  * Reads and writes the sidebar/storyBible visibility flags from ProjectContext.
  */
-function TopBar() {
+function TopBar({ aiOpen, setAiOpen }) {
   const { sidebarOpen, setSidebarOpen, storyBibleOpen, setStoryBibleOpen } = useProject();
 
   return (
@@ -32,6 +34,12 @@ function TopBar() {
         </div>
       </div>
       <div className="topbar-right">
+        <button
+          className={`topbar-btn ${aiOpen ? 'active' : ''}`}
+          onClick={() => setAiOpen(!aiOpen)}
+        >
+          AI Assistant
+        </button>
         <button
           className={`topbar-btn ${storyBibleOpen ? 'active' : ''}`}
           onClick={() => setStoryBibleOpen(!storyBibleOpen)}
@@ -56,13 +64,16 @@ function TopBar() {
  * in the top bar. The editor always fills the remaining horizontal space.
  */
 function AppShell() {
+  const [aiOpen, setAiOpen] = useState(false);
+
   return (
     <div className="app-layout">
-      <TopBar />
+      <TopBar aiOpen={aiOpen} setAiOpen={setAiOpen} />
       <div className="main-content">
         <Sidebar />
         <PaperEditor />
         <StoryBible />
+        <AiPanel open={aiOpen} onClose={() => setAiOpen(false)} />
       </div>
     </div>
   );
