@@ -1,101 +1,885 @@
-:root {
-  --bg: #0b1020;
-  --panel: rgba(255, 255, 255, 0.06);
-  --panel-strong: rgba(255, 255, 255, 0.1);
-  --text: rgba(255, 255, 255, 0.92);
-  --muted: rgba(255, 255, 255, 0.66);
-  --border: rgba(255, 255, 255, 0.12);
-  --brand: #8dd4ff;
-  --brand2: #b49bff;
-  --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
-}
+/* ============================================================
+   LoreVault — Sudowrite + World Anvil inspired writing app
+   ============================================================ */
 
-.appShell {
-  min-height: 100vh;
-  background:
-    radial-gradient(1200px 900px at 20% -10%, rgba(141, 212, 255, 0.18), transparent 60%),
-    radial-gradient(900px 600px at 80% 0%, rgba(180, 155, 255, 0.18), transparent 60%),
-    radial-gradient(900px 700px at 60% 90%, rgba(255, 153, 153, 0.08), transparent 60%),
-    var(--bg);
-  color: var(--text);
-}
-
-.container {
-  width: min(1400px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 22px 0 44px;
-}
-
-.pageHeader {
+/* ===== LAYOUT ===== */
+.app-layout {
   display: flex;
   flex-direction: column;
+  height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(120, 80, 180, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 0%, rgba(180, 80, 140, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(60, 80, 160, 0.08) 0%, transparent 50%),
+    #1a1625;
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 48px;
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
   gap: 8px;
-  margin: 16px 0 18px;
 }
 
-.pageTitle {
-  font-size: 30px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
-  margin: 0;
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
-.pageSubtitle {
-  margin: 0;
-  color: var(--muted);
+.topbar-btn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.topbar-btn.active {
+  background: rgba(167, 139, 250, 0.2);
+  border-color: rgba(167, 139, 250, 0.3);
+  color: #c4b5fd;
+}
+
+.icon-btn {
+  padding: 6px 8px;
+  font-size: 18px;
+  border: none;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 280px;
+  background: rgba(0, 0, 0, 0.18);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-header h3 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.sidebar-add-btn {
+  background: rgba(167, 139, 250, 0.15);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  color: #c4b5fd;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.sidebar-add-btn:hover {
+  background: rgba(167, 139, 250, 0.25);
+}
+
+.sidebar-tree {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+/* ── Tree Items ── */
+.tree-item {
+  padding: 7px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.1s;
+  user-select: none;
+  position: relative;
+}
+
+.tree-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.tree-item.active {
+  background: rgba(167, 139, 250, 0.12);
+  color: #e9e5ff;
+}
+
+.tree-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #a78bfa;
+  border-radius: 0 2px 2px 0;
+}
+
+.tree-book {
+  padding-left: 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tree-arc {
+  padding-left: 28px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tree-chapter {
+  padding-left: 40px;
+}
+
+.tree-page {
+  padding-left: 56px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.tree-icon {
+  font-size: 9px;
+  width: 14px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: transform 0.15s;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.tree-icon.expanded {
+  transform: rotate(90deg);
+}
+
+.tree-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.tree-actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+
+.tree-item:hover .tree-actions {
+  opacity: 1;
+}
+
+.tree-action-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.tree-action-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.rename-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: inherit;
+  font-family: inherit;
+  width: 100%;
+  outline: none;
+}
+
+.sidebar-footer {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  gap: 8px;
+}
+
+.sidebar-footer-btn {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.55);
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.sidebar-footer-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ===== EDITOR PANEL ===== */
+.editor-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* ===== FORMAT BAR ===== */
+.format-bar {
+  display: flex;
+  align-items: center;
+  padding: 6px 20px;
+  gap: 2px;
+  background: rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  flex-shrink: 0;
+}
+
+.format-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: all 0.12s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 30px;
+}
+
+.format-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.format-btn:active {
+  background: rgba(167, 139, 250, 0.2);
+}
+
+.fmt-heading {
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 600;
+}
+
+.format-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+
+/* ===== EDITOR SCROLL AREA ===== */
+.editor-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px 20px 80px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== PAPER ===== */
+.paper {
+  width: 100%;
+  max-width: 740px;
+  background: #faf8f5;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+  min-height: calc(100vh - 200px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.paper-inner {
+  padding: 64px 72px;
+  flex: 1;
+}
+
+.chapter-title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  letter-spacing: -0.01em;
+}
+
+.paper-content {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.85;
+  color: #2a2a3e;
+  outline: none;
+  min-height: 400px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.paper-content:empty::before {
+  content: 'Begin writing your story...';
+  color: rgba(0, 0, 0, 0.22);
+  font-style: italic;
+  pointer-events: none;
+}
+
+/* Rich-text styles inside paper */
+.paper-content h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 32px 0 16px;
+  color: #1a1a2e;
+}
+
+.paper-content h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 28px 0 14px;
+  color: #2a2a3e;
+}
+
+.paper-content h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 24px 0 12px;
+  color: #3a3a4e;
+}
+
+.paper-content p {
+  margin-bottom: 16px;
+}
+
+.paper-content ul,
+.paper-content ol {
+  margin: 12px 0;
+  padding-left: 28px;
+}
+
+.paper-content li {
+  margin-bottom: 6px;
+}
+
+.paper-content blockquote {
+  border-left: 3px solid rgba(167, 139, 250, 0.4);
+  padding-left: 20px;
+  margin: 20px 0;
+  color: #4a4a5e;
+  font-style: italic;
+}
+
+.paper-empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: rgba(0, 0, 0, 0.25);
+}
+
+.paper-empty h2 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.paper-empty p {
+  font-size: 15px;
+}
+
+/* ===== PAGE TABS ===== */
+.page-tabs {
+  display: flex;
+  gap: 1px;
+  padding: 0 72px;
+  background: rgba(0, 0, 0, 0.02);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+.page-tab {
+  padding: 10px 16px;
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  color: rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+
+.page-tab:hover {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.page-tab.active {
+  color: #5b21b6;
+  border-bottom-color: #7c3aed;
+}
+
+.page-tab-add {
+  padding: 10px 12px;
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: color 0.15s;
+}
+
+.page-tab-add:hover {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* ===== EDITOR STATUS BAR ===== */
+.editor-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px;
+  background: rgba(0, 0, 0, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.editor-status-left {
+  display: flex;
+  gap: 20px;
+}
+
+.editor-status-right {
+  display: flex;
+  gap: 16px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-saved {
+  color: rgba(134, 239, 172, 0.7);
+}
+
+/* ===== STORY BIBLE ===== */
+.storybible {
+  width: 340px;
+  background: rgba(0, 0, 0, 0.18);
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.storybible-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.storybible-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.storybible-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.bible-section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.bible-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.1s;
+  user-select: none;
+}
+
+.bible-section-header:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.bible-section-icon {
+  font-size: 16px;
+  width: 24px;
+}
+
+.bible-section-arrow {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s;
+}
+
+.bible-section-arrow.open {
+  transform: rotate(90deg);
+}
+
+.bible-section-content {
+  padding: 0 16px 12px;
+}
+
+.bible-entry {
+  padding: 8px 12px;
+  margin-bottom: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.bible-entry:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.bible-entry-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 2px;
+}
+
+.bible-entry-detail {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
   line-height: 1.5;
 }
 
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
+.bible-entry-expanded {
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  cursor: pointer;
 }
 
-.panelInner {
-  padding: 16px;
+.detail-row {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 4px;
+  line-height: 1.5;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 14px;
+.detail-label {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+  margin-top: 8px;
 }
 
-.col-12 {
-  grid-column: span 12;
+.detail-label:first-child {
+  margin-top: 0;
 }
 
-.col-6 {
-  grid-column: span 12;
+.bible-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
 }
 
-@media (min-width: 860px) {
-  .col-6 {
-    grid-column: span 6;
+.bible-tag {
+  font-size: 10px;
+  padding: 2px 7px;
+  background: rgba(167, 139, 250, 0.15);
+  color: rgba(196, 181, 253, 0.8);
+  border-radius: 3px;
+}
+
+/* ── Story Bible: book title subtitle ── */
+.storybible-book-title {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+  font-style: italic;
+  padding: 0 16px 8px;
+}
+
+.storybible-empty {
+  padding: 24px 16px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+}
+
+.bible-empty-cat {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.25);
+  padding: 6px 0;
+  font-style: italic;
+}
+
+/* ── Entry top row (name + action buttons) ── */
+.bible-entry-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.bible-entry-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.bible-btn-icon {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  padding: 0;
+  line-height: 1;
+}
+
+.bible-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.bible-btn-icon.bible-btn-delete:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.bible-btn-icon.bible-btn-add {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.bible-entry-collapse {
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(167, 139, 250, 0.6);
+  cursor: pointer;
+  text-align: right;
+}
+
+.bible-entry-collapse:hover {
+  color: rgba(167, 139, 250, 0.9);
+}
+
+/* ── Entry form (create / edit) ── */
+.bible-entry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bible-form-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bible-form-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  padding: 6px 8px;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.bible-form-input:focus {
+  outline: none;
+  border-color: rgba(167, 139, 250, 0.5);
+}
+
+.bible-form-textarea {
+  resize: vertical;
+  min-height: 48px;
+}
+
+.bible-form-buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.bible-btn {
+  padding: 5px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+}
+
+.bible-btn-save {
+  background: rgba(167, 139, 250, 0.25);
+  color: #c4b5fd;
+}
+
+.bible-btn-save:hover {
+  background: rgba(167, 139, 250, 0.4);
+}
+
+.bible-btn-cancel {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.bible-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .storybible {
+    width: 280px;
+  }
+  .paper-inner {
+    padding: 48px 48px;
+  }
+  .page-tabs {
+    padding: 0 48px;
   }
 }
 
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 14px;
-  box-shadow: var(--shadow);
-  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+@media (max-width: 900px) {
+  .sidebar {
+    width: 220px;
+  }
+  .storybible {
+    display: none;
+  }
+  .paper-inner {
+    padding: 32px 28px;
+  }
+  .page-tabs {
+    padding: 0 28px;
+  }
 }
 
-.card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.2);
-  background: var(--panel-strong);
-}
-
-.cardTitle {
-  margin: 0 0 6px;
-  font-size: 18px;
-  letter-spacing: -0.01em;
+@media (max-width: 680px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 48px;
+    bottom: 0;
+    z-index: 20;
+    width: 260px;
+    background: #1a1625;
+  }
 }
 
 .cardSubtitle {

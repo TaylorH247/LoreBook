@@ -1,47 +1,83 @@
 import './App.css';
+import { ProjectProvider, useProject } from './context/ProjectContext';
+import Sidebar from './components/Sidebar';
+import PaperEditor from './components/PaperEditor';
+import StoryBible from './components/StoryBible';
 
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
-import Navbar from './components/Navbar';
+/**
+ * TopBar -- the fixed header at the top of the application.
+ *
+ * Contains:
+ *   - A hamburger button to toggle the left sidebar on/off.
+ *   - The LoreVault brand name.
+ *   - A "Story Bible" toggle button for the right panel.
+ *
+ * Reads and writes the sidebar/storyBible visibility flags from ProjectContext.
+ */
+function TopBar() {
+  const { sidebarOpen, setSidebarOpen, storyBibleOpen, setStoryBibleOpen } = useProject();
 
-import Home from './pages/home';
-import City from './pages/city';
-import Characters from './pages/characters';
-import Storylines from './pages/storylines';
-import Timeline from './pages/timeline';
-import Neighborhoods from './pages/neiborhoods';
-import Extras from './pages/extras';
-import Links from './pages/links';
-import Writer from './pages/writer';
-import NotFound from './pages/notfound';
+  return (
+    <header className="topbar">
+      <div className="topbar-left">
+        <button
+          className="topbar-btn icon-btn"
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          title="Toggle sidebar"
+        >
+          &#9776;
+        </button>
+        <div className="topbar-brand">
+          <span>LoreVault</span>
+        </div>
+      </div>
+      <div className="topbar-right">
+        <button
+          className={`topbar-btn ${storyBibleOpen ? 'active' : ''}`}
+          onClick={() => setStoryBibleOpen(!storyBibleOpen)}
+        >
+          Story Bible
+        </button>
+      </div>
+    </header>
+  );
+}
 
+/**
+ * AppShell -- the main layout container that composes all three panels.\n *
+ * Layout:
+ *   TopBar (full width, fixed height)
+ *   +-----------+----------------+-----------+
+ *   | Sidebar   | PaperEditor    | StoryBible|
+ *   | (left)    | (center, flex) | (right)   |
+ *   +-----------+----------------+-----------+
+ *
+ * The sidebar and story bible can each be independently hidden via toggles
+ * in the top bar. The editor always fills the remaining horizontal space.
+ */
+function AppShell() {
+  return (
+    <div className="app-layout">
+      <TopBar />
+      <div className="main-content">
+        <Sidebar />
+        <PaperEditor />
+        <StoryBible />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * App -- the root component.\n *
+ * Wraps the entire application in ProjectProvider so every descendant can
+ * access the shared writer state via the useProject() hook.
+ */
 function App() {
   return (
-    <HashRouter>
-      <div className="appShell">
-        <Navbar />
-        <main className="container">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/city" element={<City />} />
-            <Route path="/characters" element={<Characters />} />
-            <Route path="/storylines" element={<Storylines />} />
-            <Route path="/timeline" element={<Timeline />} />
-            <Route path="/neighborhoods" element={<Neighborhoods />} />
-            <Route path="/extras" element={<Extras />} />
-            <Route path="/links" element={<Links />} />
-            <Route path="/writer" element={<Writer />} />
-            <Route path="/home" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-        <footer className="footer">
-          <div className="container footerInner">
-            <div className="muted">LoreVault • Built for a Tech Expo demo</div>
-            <div className="muted">Edit your lore in <span className="mono">src/data</span></div>
-          </div>
-        </footer>
-      </div>
-    </HashRouter>
+    <ProjectProvider>
+      <AppShell />
+    </ProjectProvider>
   );
 }
 
